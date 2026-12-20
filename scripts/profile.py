@@ -12,7 +12,7 @@ query($cursor: String) {
     contributionsCollection {
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { contributionCount } }
+        weeks { contributionDays { date contributionCount } }
       }
     }
     repositories(first: 50, after: $cursor, ownerAffiliations: [OWNER], isFork: false) {
@@ -88,6 +88,8 @@ def render(calendar, sizes, dark):
         Path(f'assets/{name}-{theme}.svg').write_text('\n'.join(svg) + '\n')
 
     weeks = calendar['weeks']
+    start = weeks[0]["contributionDays"][0]["date"]
+    end = weeks[-1]["contributionDays"][-1]["date"]
     days = [d['contributionCount'] for w in weeks for d in w['contributionDays']]
     total = calendar['totalContributions']
     if not total or sum(days) != total:
@@ -105,7 +107,7 @@ def render(calendar, sizes, dark):
     for i, color in enumerate(heat):
         items.append(rect(37 + i * 13, 197, 10, 10, color, 2))
     items.extend([label(108, 207, '20+ per day', 12, muted),
-                  label(22, 234, 'Includes private contributions', 12, muted)])
+                  label(22, 234, f'{start} – {end}', 12, muted)])
     save('activity', 'GitHub activity', items)
 
     total = sum(sizes.values())
