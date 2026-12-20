@@ -11,15 +11,15 @@
 | **Editors & IDEs** | ![VS Code, PyCharm, IntelliJ IDEA, WebStorm, Vim, Neovim](https://skillicons.dev/icons?i=vscode,pycharm,idea,webstorm,vim,neovim) |
 | **Workspace** | ![LaTeX, Markdown, Notion, Gmail, Blender](https://skillicons.dev/icons?i=latex,md,notion,gmail,blender) |
 
-## GitHub activity
+## GitHub overview
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ruoye-ruolan&amp;theme=github_dark" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ruoye-ruolan&amp;theme=default" width="340" alt="GitHub activity for ruoye-ruolan" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
+    <img src="./assets/activity-light.svg" width="380" alt="Contributions and active days over the past year" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoye-ruolan&amp;theme=github_dark" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoye-ruolan&amp;theme=default" width="340" alt="Most used languages by repository count" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg" />
+    <img src="./assets/languages-light.svg" width="380" alt="Language share by bytes in owned public and private repositories, excluding forks" />
   </picture>
 </p>
