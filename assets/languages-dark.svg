@@ -4,7 +4,7 @@
 <text x="22" y="34" font-size="18" fill="#f2f5ff" font-weight="700" text-anchor="start">Languages</text>
 <text x="22" y="65" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="start">Rust</text>
 <rect x="158" y="56" width="154" height="8" rx="4" fill="#30415e"/>
-<rect x="158" y="56" width="130.72" height="8" rx="4" fill="#ed946b"/>
+<rect x="158" y="56" width="130.7" height="8" rx="4" fill="#ed946b"/>
 <text x="378" y="65" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="end">84.9%</text>
 <text x="22" y="92" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="start">HTML</text>
 <rect x="158" y="83" width="154" height="8" rx="4" fill="#30415e"/>
@@ -12,7 +12,7 @@
 <text x="378" y="92" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="end">10.3%</text>
 <text x="22" y="119" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="start">Shell</text>
 <rect x="158" y="110" width="154" height="8" rx="4" fill="#30415e"/>
-<rect x="158" y="110" width="3.27" height="8" rx="4" fill="#ae779e"/>
+<rect x="158" y="110" width="3.26" height="8" rx="4" fill="#ae779e"/>
 <text x="378" y="119" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="end">2.1%</text>
 <text x="22" y="146" font-size="13" fill="#f2f5ff" font-weight="400" text-anchor="start">Jupyter Notebook</text>
 <rect x="158" y="137" width="154" height="8" rx="4" fill="#30415e"/>
