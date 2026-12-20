@@ -19,6 +19,7 @@ jobs:
       - name: Generate aggregate cards
         env:
           GH_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
+          ORG_SUMMARY_TOKEN: ${{ secrets.ORG_SUMMARY_TOKEN }}
         run: |
           test -n "$GH_TOKEN" || { echo "Missing SUMMARY_GITHUB_TOKEN"; exit 1; }
           python3 scripts/profile.py

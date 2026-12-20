@@ -20,6 +20,6 @@
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg" />
-    <img src="./assets/languages-light.svg" width="380" alt="Language share by bytes in owned public and private repositories, excluding forks" />
+    <img src="./assets/languages-light.svg" width="380" alt="Language share by bytes in personal and organization repositories, excluding forks" />
   </picture>
 </p>

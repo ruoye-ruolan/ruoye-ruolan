@@ -1,23 +1,26 @@
 """Render aggregate GitHub statistics without requesting repository names or code."""
 import json
+import os
 import subprocess
 from collections import Counter
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
 QUERY = """
-query($cursor: String) {
+query($cursor: String, $personal: Boolean!) {
   viewer {
     login
-    contributionsCollection {
+    contributionsCollection @include(if: $personal) {
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
       }
     }
-    repositories(first: 50, after: $cursor, ownerAffiliations: [OWNER], isFork: false) {
+    repositories(first: 50, after: $cursor, affiliations: [OWNER, ORGANIZATION_MEMBER], isFork: false) {
       pageInfo { hasNextPage endCursor }
       nodes {
+        owner { __typename }
         isPrivate
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
           totalSize
@@ -30,15 +33,20 @@ query($cursor: String) {
 """
 
 
-def collect():
+def collect(personal, token=None):
+    # Only count one owner type per pass, even if both tokens see the same repos.
+    env = os.environ.copy()
+    if token:
+        env['GH_TOKEN'] = token
+    owner_type = 'User' if personal else 'Organization'
     sizes = Counter()
     private_bytes = 0
     cursor = None
     while True:
-        cmd = ['gh', 'api', 'graphql', '-f', 'query=' + QUERY]
+        cmd = ['gh', 'api', 'graphql', '-f', 'query=' + QUERY, '-F', f'personal={str(personal).lower()}']
         if cursor:
             cmd.extend(['-f', 'cursor=' + cursor])
-        result = subprocess.run(cmd, capture_output=True)
+        result = subprocess.run(cmd, capture_output=True, env=env)
         if result.returncode:
             raise SystemExit('GitHub query failed. Check token expiry and repository access.')
         data = json.loads(result.stdout)
@@ -47,6 +55,8 @@ def collect():
         viewer = data['data']['viewer']
         repos = viewer['repositories']
         for repo in repos['nodes']:
+            if repo['owner']['__typename'] != owner_type:
+                continue
             languages = repo['languages']
             if repo['isPrivate']:
                 private_bytes += languages['totalSize']
@@ -57,9 +67,12 @@ def collect():
         if not repos['pageInfo']['hasNextPage']:
             break
         cursor = repos['pageInfo']['endCursor']
-    if not private_bytes:
+    if personal and not private_bytes:
         raise SystemExit('No private language data found. Check token repository selection.')
-    return viewer['contributionsCollection']['contributionCalendar'], sizes
+    if not personal and not private_bytes:
+        return None, None
+    calendar = viewer['contributionsCollection']['contributionCalendar'] if personal else None
+    return calendar, sizes
 
 
 def render(calendar, sizes, dark):
@@ -110,9 +123,10 @@ def render(calendar, sizes, dark):
                   label(22, 234, f'{start} – {end}', 12, muted)])
     save('activity', 'GitHub activity', items)
 
+    if sizes is None:
+        return
     total = sum(sizes.values())
-    sizes.pop('Other', None)
-    rows = sizes.most_common(5)
+    rows = [(name, size) for name, size in sizes.most_common() if name != 'Other'][:5]
     rest = total - sum(size for _, size in rows)
     if rest:
         rows.append(('Other', rest))
@@ -125,11 +139,22 @@ def render(calendar, sizes, dark):
                       rect(158, y - 9, 154, 8, border, 4),
                       rect(158, y - 9, max(2, round(1.54 * pct, 2)), 8, colors[i], 4),
                       label(378, y, display, 13, fg, 400, 'end')])
-    items.append(label(22, 234, 'By bytes · Public & private repos · Excludes forks', 12, muted))
+    today = datetime.now(timezone.utc).date()
+    items.append(label(22, 234, f'Personal + org · Bytes · No forks · {today}', 12, muted))
     save('languages', 'Languages', items)
 
 
 if __name__ == '__main__':
-    calendar, sizes = collect()
+    calendar, sizes = collect(personal=True)
+    token = os.environ.get('ORG_SUMMARY_TOKEN')
+    _, org = collect(personal=False, token=token)
+    if org is None:
+        if token or not all(Path(f'assets/languages-{t}.svg').exists() for t in ('dark', 'light')):
+            raise SystemExit('Check organization token approval and private repository access.')
+        print('::warning::No private organization data. Keeping the last combined language cards.')
+        sizes = None
+    else:
+        sizes.update(org)
+        print('Combined personal and organization language data.')
     for dark in (False, True):
         render(calendar, sizes, dark)
