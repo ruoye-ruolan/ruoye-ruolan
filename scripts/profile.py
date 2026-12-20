@@ -11,6 +11,7 @@ QUERY = """
 query($cursor: String, $personal: Boolean!) {
   viewer {
     login
+    id
     contributionsCollection @include(if: $personal) {
       contributionCalendar {
         totalContributions
@@ -20,6 +21,7 @@ query($cursor: String, $personal: Boolean!) {
     repositories(first: 50, after: $cursor, affiliations: [OWNER, ORGANIZATION_MEMBER], isFork: false) {
       pageInfo { hasNextPage endCursor }
       nodes {
+        id
         owner { __typename }
         isPrivate
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
@@ -33,6 +35,71 @@ query($cursor: String, $personal: Boolean!) {
 """
 
 
+DETAILS = """
+query($repo: ID!, $user: ID!, $cursor: String) {
+  node(id: $repo) {
+    ... on Repository {
+      stargazerCount
+      forkCount
+      defaultBranchRef {
+        target { ... on Commit {
+          history { totalCount }
+          mine: history(author: {id: $user}) { totalCount }
+        } }
+      }
+      issues { totalCount }
+      authored: issues(filterBy: {createdBy: "ruoye-ruolan"}) { totalCount }
+      pullRequests(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes {
+          author { login }
+          merged
+          reviews(author: "ruoye-ruolan", states: [APPROVED, CHANGES_REQUESTED, COMMENTED, DISMISSED]) {
+            totalCount
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch(query, env, cursor=None, **variables):
+    cmd = ['gh', 'api', 'graphql', '-f', 'query=' + query]
+    for key, value in variables.items():
+        cmd.extend(['-F', f'{key}={value}'])
+    if cursor:
+        cmd.extend(['-f', 'cursor=' + cursor])
+    result = subprocess.run(cmd, capture_output=True, env=env)
+    if result.returncode or json.loads(result.stdout).get('errors'):
+        raise SystemExit('GitHub query failed. Check token expiry, Contents, Issues and Pull requests read access.')
+    return json.loads(result.stdout)['data']
+
+
+def details(repo_id, user_id, env):
+    counts = Counter(repos=1)
+    cursor = None
+    while True:
+        repo = fetch(DETAILS, env, cursor, repo=repo_id, user=user_id)['node']
+        if not cursor:
+            counts.update(stars=repo['stargazerCount'], forks=repo['forkCount'],
+                          issues=repo['issues']['totalCount'], mine_issues=repo['authored']['totalCount'])
+            if repo['defaultBranchRef']:
+                head = repo['defaultBranchRef']['target']
+                counts.update(commits=head['history']['totalCount'], mine_commits=head['mine']['totalCount'])
+        prs = repo['pullRequests']
+        for pr in prs['nodes']:
+            counts['prs'] += 1
+            counts['reviews'] += pr['reviews']['totalCount']
+            if (pr['author'] or {}).get('login') == 'ruoye-ruolan':
+                counts['mine_prs'] += 1
+                counts['merged'] += int(pr['merged'])
+        if not prs['pageInfo']['hasNextPage']:
+            return counts
+        cursor = prs['pageInfo']['endCursor']
+
+
 def collect(personal, token=None):
     # Only count one owner type per pass, even if both tokens see the same repos.
     env = os.environ.copy()
@@ -41,22 +108,17 @@ def collect(personal, token=None):
     owner_type = 'User' if personal else 'Organization'
     sizes = Counter()
     private_bytes = 0
+    ids = set()
     cursor = None
     while True:
-        cmd = ['gh', 'api', 'graphql', '-f', 'query=' + QUERY, '-F', f'personal={str(personal).lower()}']
-        if cursor:
-            cmd.extend(['-f', 'cursor=' + cursor])
-        result = subprocess.run(cmd, capture_output=True, env=env)
-        if result.returncode:
-            raise SystemExit('GitHub query failed. Check token expiry and repository access.')
-        data = json.loads(result.stdout)
-        if data.get('errors') or data['data']['viewer']['login'] != 'ruoye-ruolan':
-            raise SystemExit('Check the token account and permissions.')
-        viewer = data['data']['viewer']
+        viewer = fetch(QUERY, env, cursor, personal=str(personal).lower())['viewer']
+        if viewer['login'] != 'ruoye-ruolan':
+            raise SystemExit('Check the token account.')
         repos = viewer['repositories']
         for repo in repos['nodes']:
             if repo['owner']['__typename'] != owner_type:
                 continue
+            ids.add(repo['id'])
             languages = repo['languages']
             if repo['isPrivate']:
                 private_bytes += languages['totalSize']
@@ -70,12 +132,12 @@ def collect(personal, token=None):
     if personal and not private_bytes:
         raise SystemExit('No private language data found. Check token repository selection.')
     if not personal and not private_bytes:
-        return None, None
+        return None, None, []
     calendar = viewer['contributionsCollection']['contributionCalendar'] if personal else None
-    return calendar, sizes
+    return calendar, sizes, [(key, viewer["id"], env) for key in sorted(ids)]
 
 
-def render(calendar, sizes, dark):
+def render(calendar, sizes, counts, dark):
     theme = 'dark' if dark else 'light'
     bg, border, fg, muted, accent = (
         ('#101b30', '#30415e', '#f2f5ff', '#b2c4df', '#ffbd96') if dark else
@@ -143,18 +205,44 @@ def render(calendar, sizes, dark):
     items.append(label(22, 234, f'Personal + org · Bytes · No forks · {today}', 12, muted))
     save('languages', 'Languages', items)
 
+    def metrics(name, title, rows, note):
+        items = []
+        for index, (caption, key) in enumerate(rows):
+            y = 65 + index * 26
+            items.append(label(22, y, caption, 14, muted))
+            items.append(label(378, y, f'{counts[key]:,}', 16, accent, 700, 'end'))
+        items.append(label(22, 234, note, 12, muted))
+        save(name, title, items)
+
+    metrics('contributions', 'My contributions', [
+        ('Default branch commits', 'mine_commits'),
+        ('Pull requests opened', 'mine_prs'),
+        ('Pull requests merged', 'merged'),
+        ('Issues opened', 'mine_issues'),
+        ('Reviews submitted', 'reviews'),
+    ], f'All time · Personal + org · {today}')
+    metrics('repositories', 'Repository totals', [
+        ('Repositories', 'repos'), ('Stars', 'stars'), ('Forks received', 'forks'),
+        ('Default branch commits', 'commits'), ('Pull requests', 'prs'), ('Issues', 'issues'),
+    ], f'All contributors · No forks included · {today}')
+
+
 
 if __name__ == '__main__':
-    calendar, sizes = collect(personal=True)
+    counts = Counter()
+    calendar, sizes, personal_repos = collect(personal=True)
     token = os.environ.get('ORG_SUMMARY_TOKEN')
-    _, org = collect(personal=False, token=token)
+    _, org, org_repos = collect(personal=False, token=token)
     if org is None:
-        if token or not all(Path(f'assets/languages-{t}.svg').exists() for t in ('dark', 'light')):
+        if token or not all(Path(f'assets/{name}-{t}.svg').exists() for t in ('dark', 'light')
+                            for name in ('languages', 'contributions', 'repositories')):
             raise SystemExit('Check organization token approval and private repository access.')
-        print('::warning::No private organization data. Keeping the last combined language cards.')
+        print('::warning::No private organization data. Keeping the last combined cards.')
         sizes = None
     else:
         sizes.update(org)
-        print('Combined personal and organization language data.')
+        for args in personal_repos + org_repos:
+            counts.update(details(*args))
+        print('Combined personal and organization statistics.')
     for dark in (False, True):
-        render(calendar, sizes, dark)
+        render(calendar, sizes, counts, dark)

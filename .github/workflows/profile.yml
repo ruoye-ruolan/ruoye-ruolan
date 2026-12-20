@@ -25,7 +25,7 @@ jobs:
           python3 scripts/profile.py
       - name: Publish updated cards
         run: |
-          git add -- assets/activity-{light,dark}.svg assets/languages-{light,dark}.svg
+          git add -- assets/activity-{light,dark}.svg assets/{languages,contributions,repositories}-{light,dark}.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

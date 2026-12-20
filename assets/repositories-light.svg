@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="254" viewBox="0 0 400 254" font-family="DejaVu Sans,sans-serif" role="img">
+<title>Repository totals</title>
+<rect x=".5" y=".5" width="399" height="253" rx="15" fill="#f8faff" stroke="#d6dfed"/>
+<text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">Repository totals</text>
+<text x="22" y="65" font-size="14" fill="#49617f" font-weight="400" text-anchor="start">Repositories</text>
+<text x="378" y="65" font-size="16" fill="#a74723" font-weight="700" text-anchor="end">5</text>
+<text x="22" y="91" font-size="14" fill="#49617f" font-weight="400" text-anchor="start">Stars</text>
+<text x="378" y="91" font-size="16" fill="#a74723" font-weight="700" text-anchor="end">0</text>
+<text x="22" y="117" font-size="14" fill="#49617f" font-weight="400" text-anchor="start">Forks received</text>
+<text x="378" y="117" font-size="16" fill="#a74723" font-weight="700" text-anchor="end">4</text>
+<text x="22" y="143" font-size="14" fill="#49617f" font-weight="400" text-anchor="start">Default branch commits</text>
+<text x="378" y="143" font-size="16" fill="#a74723" font-weight="700" text-anchor="end">3,596</text>
+<text x="22" y="169" font-size="14" fill="#49617f" font-weight="400" text-anchor="start">Pull requests</text>
+<text x="378" y="169" font-size="16" fill="#a74723" font-weight="700" text-anchor="end">260</text>
+<text x="22" y="195" font-size="14" fill="#49617f" font-weight="400" text-anchor="start">Issues</text>
+<text x="378" y="195" font-size="16" fill="#a74723" font-weight="700" text-anchor="end">1</text>
+<text x="22" y="234" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">All contributors · No forks included · 2026-12-20</text>
+</svg>

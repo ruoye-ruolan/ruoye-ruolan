@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="254" viewBox="0 0 400 254" font-family="DejaVu Sans,sans-serif" role="img">
+<title>My contributions</title>
+<rect x=".5" y=".5" width="399" height="253" rx="15" fill="#101b30" stroke="#30415e"/>
+<text x="22" y="34" font-size="18" fill="#f2f5ff" font-weight="700" text-anchor="start">My contributions</text>
+<text x="22" y="65" font-size="14" fill="#b2c4df" font-weight="400" text-anchor="start">Default branch commits</text>
+<text x="378" y="65" font-size="16" fill="#ffbd96" font-weight="700" text-anchor="end">2,996</text>
+<text x="22" y="91" font-size="14" fill="#b2c4df" font-weight="400" text-anchor="start">Pull requests opened</text>
+<text x="378" y="91" font-size="16" fill="#ffbd96" font-weight="700" text-anchor="end">38</text>
+<text x="22" y="117" font-size="14" fill="#b2c4df" font-weight="400" text-anchor="start">Pull requests merged</text>
+<text x="378" y="117" font-size="16" fill="#ffbd96" font-weight="700" text-anchor="end">36</text>
+<text x="22" y="143" font-size="14" fill="#b2c4df" font-weight="400" text-anchor="start">Issues opened</text>
+<text x="378" y="143" font-size="16" fill="#ffbd96" font-weight="700" text-anchor="end">1</text>
+<text x="22" y="169" font-size="14" fill="#b2c4df" font-weight="400" text-anchor="start">Reviews submitted</text>
+<text x="378" y="169" font-size="16" fill="#ffbd96" font-weight="700" text-anchor="end">8</text>
+<text x="22" y="234" font-size="12" fill="#b2c4df" font-weight="400" text-anchor="start">All time · Personal + org · 2026-12-20</text>
+</svg>

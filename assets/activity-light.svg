@@ -3,7 +3,7 @@
 <rect x=".5" y=".5" width="399" height="253" rx="15" fill="#f8faff" stroke="#d6dfed"/>
 <text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">GitHub activity</text>
 <text x="22" y="80" font-size="34" fill="#a74723" font-weight="700" text-anchor="start">2,694</text>
-<text x="378" y="78" font-size="15" fill="#49617f" font-weight="400" text-anchor="end">123 active days</text>
+<text x="378" y="78" font-size="15" fill="#49617f" font-weight="400" text-anchor="end">122 active days</text>
 <text x="22" y="104" font-size="13" fill="#49617f" font-weight="400" text-anchor="start">Contributions over the past year</text>
 <rect x="22.0" y="127" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="22.0" y="134" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
@@ -286,7 +286,7 @@
 <rect x="283.3" y="162" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="283.3" y="169" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="290.0" y="127" width="5.4" height="5.6" rx="1" fill="#ae779e"/>
-<rect x="290.0" y="134" width="5.4" height="5.6" rx="1" fill="#6988ce"/>
+<rect x="290.0" y="134" width="5.4" height="5.6" rx="1" fill="#ae779e"/>
 <rect x="290.0" y="141" width="5.4" height="5.6" rx="1" fill="#ed946b"/>
 <rect x="290.0" y="148" width="5.4" height="5.6" rx="1" fill="#ae779e"/>
 <rect x="290.0" y="155" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
@@ -308,7 +308,7 @@
 <rect x="303.4" y="169" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="310.1" y="127" width="5.4" height="5.6" rx="1" fill="#8398bf"/>
 <rect x="310.1" y="134" width="5.4" height="5.6" rx="1" fill="#ae779e"/>
-<rect x="310.1" y="141" width="5.4" height="5.6" rx="1" fill="#8398bf"/>
+<rect x="310.1" y="141" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="310.1" y="148" width="5.4" height="5.6" rx="1" fill="#6988ce"/>
 <rect x="310.1" y="155" width="5.4" height="5.6" rx="1" fill="#ed946b"/>
 <rect x="310.1" y="162" width="5.4" height="5.6" rx="1" fill="#ed946b"/>
