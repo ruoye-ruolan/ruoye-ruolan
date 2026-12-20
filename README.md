@@ -1,93 +1,25 @@
-### <div align="center">Hi there 👋. I’m ruoyeruolan </div>
+<img src="./assets/banner.svg" width="100%" alt="Hi, I'm ruoye-ruolan" />
 
-<!-- - 🌱 I’m currently learning Golang and Rust. -->
+## Languages & tools
 
-<!-- ❓ Ask me about anything related to GNN  and Causal Inference or related technologies  -->
+| Category | Tools |
+| :--- | :--- |
+| **Languages** | ![Python, Rust, Go, R, Perl, Bash](https://skillicons.dev/icons?i=python,rust,go,r,perl,bash) |
+| **Data & ML** | <img src="https://skillicons.dev/icons?i=pytorch,sklearn,anaconda" width="114" alt="PyTorch, scikit-learn, Anaconda" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kaggle/kaggle-original.svg" width="34" alt="Kaggle" /> |
+| **Web & databases** | ![Django, Vue, MySQL, SQLite](https://skillicons.dev/icons?i=django,vue,mysql,sqlite) |
+| **Systems & cloud** | ![Linux, Ubuntu, AWS, Google Cloud, Git, GitHub](https://skillicons.dev/icons?i=linux,ubuntu,aws,gcp,git,github) |
+| **Editors & IDEs** | ![VS Code, PyCharm, IntelliJ IDEA, WebStorm, Vim, Neovim](https://skillicons.dev/icons?i=vscode,pycharm,idea,webstorm,vim,neovim) |
+| **Workspace** | ![LaTeX, Markdown, Notion, Gmail, Blender](https://skillicons.dev/icons?i=latex,md,notion,gmail,blender) |
 
-# My favorite tools and technologies
+## GitHub activity
 
-<table>
-  <tr>
-    <td align="center" width="96">
-      <img src="https://techstack-generator.vercel.app/python-icon.svg" width="65" height="65" alt="Python" />
-      <br>Python
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=vscode" width="65" height="65" alt="VsCode" />
-      <br>VsCode
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=pycharm" width="65" height="65" alt="Pycharm" />
-      <br>Pycharm
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=idea" width="65" height="65" alt="IntelliJ IDEA" />
-      <br>IDEA
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=latex" width="65" height="65" alt="LaTeX" />
-      <br>LaTeX
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=github" width="65" height="65" alt="Github" />
-      <br>Github
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=git" width="65" height="65" alt="Git" />
-      <br>Git
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=mysql" width="65" height="65" alt="MySQL" />
-      <br>MySQL
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=aws" width="65" height="65" alt="AWS" />
-      <br>AWS
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=django" width="65" height="65" alt="Django" />
-      <br>Django
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=rust" width="65" height="65" alt="Rust" />
-      <br>Rust
-    </td>
-    <td align="center" width="96">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kaggle/kaggle-original-wordmark.svg" width="65" height="65" alt="Kaggle" />
-      <br>Kaggle
-    </td>
-    <td align="center" width="96">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vim/vim-original.svg" width="65" height="65" alt="Vim" />
-      <br>Vim
-    </td>
-  </tr>
-</table>
-
-# My GitHub stats
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoyeruolan&theme=github_dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoyeruolan&theme=default" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoyeruolan&theme=github_dark" alt="Top languages by repository" height="220" />
-</picture>
-
-# Languages and Tools
-
-[![My Skills](https://skillicons.dev/icons?i=anaconda,sklearn,pytorch,r,perl,go,sqlite,bash,linux,ubuntu,md,neovim,notion,gmail,gcp,blender,webstorm,vue&perline=6)](https://skillicons.dev)
-
-<!--
-**ruoyeruolan/ruoyeruolan** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ruoye-ruolan&amp;theme=github_dark" />
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ruoye-ruolan&amp;theme=default" width="340" alt="GitHub activity for ruoye-ruolan" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoye-ruolan&amp;theme=github_dark" />
+    <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ruoye-ruolan&amp;theme=default" width="340" alt="Most used languages by repository count" />
+  </picture>
+</p>
