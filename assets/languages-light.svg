@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="254" viewBox="0 0 400 254" font-family="DejaVu Sans,sans-serif" role="img">
+<title>Languages</title>
+<rect x=".5" y=".5" width="399" height="253" rx="15" fill="#f8faff" stroke="#d6dfed"/>
+<text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">Languages</text>
+<text x="22" y="65" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Rust</text>
+<rect x="158" y="56" width="154" height="8" rx="4" fill="#d6dfed"/>
+<rect x="158" y="56" width="130.72" height="8" rx="4" fill="#ed946b"/>
+<text x="378" y="65" font-size="13" fill="#142849" font-weight="400" text-anchor="end">84.9%</text>
+<text x="22" y="92" font-size="13" fill="#142849" font-weight="400" text-anchor="start">HTML</text>
+<rect x="158" y="83" width="154" height="8" rx="4" fill="#d6dfed"/>
+<rect x="158" y="83" width="15.82" height="8" rx="4" fill="#6988ce"/>
+<text x="378" y="92" font-size="13" fill="#142849" font-weight="400" text-anchor="end">10.3%</text>
+<text x="22" y="119" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Shell</text>
+<rect x="158" y="110" width="154" height="8" rx="4" fill="#d6dfed"/>
+<rect x="158" y="110" width="3.27" height="8" rx="4" fill="#ae779e"/>
+<text x="378" y="119" font-size="13" fill="#142849" font-weight="400" text-anchor="end">2.1%</text>
+<text x="22" y="146" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Jupyter Notebook</text>
+<rect x="158" y="137" width="154" height="8" rx="4" fill="#d6dfed"/>
+<rect x="158" y="137" width="2.32" height="8" rx="4" fill="#47a49a"/>
+<text x="378" y="146" font-size="13" fill="#142849" font-weight="400" text-anchor="end">1.5%</text>
+<text x="22" y="173" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Python</text>
+<rect x="158" y="164" width="154" height="8" rx="4" fill="#d6dfed"/>
+<rect x="158" y="164" width="2" height="8" rx="4" fill="#d3a147"/>
+<text x="378" y="173" font-size="13" fill="#142849" font-weight="400" text-anchor="end">1.1%</text>
+<text x="22" y="200" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Other</text>
+<rect x="158" y="191" width="154" height="8" rx="4" fill="#d6dfed"/>
+<rect x="158" y="191" width="2" height="8" rx="4" fill="#8398bf"/>
+<text x="378" y="200" font-size="13" fill="#142849" font-weight="400" text-anchor="end">0.1%</text>
+<text x="22" y="234" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">By bytes · Public &amp; private repos · Excludes forks</text>
+</svg>
