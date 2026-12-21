@@ -1,6 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" width="1000" height="270" role="img" aria-labelledby="title">
   <title id="title">Hi, I'm ruoye-ruolan</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .stars { animation: glow 4s ease-in-out infinite alternate }
+      .spark { animation: glow 2.8s ease-in-out -2s infinite alternate }
+      .water { animation: shimmer 4.5s ease-in-out infinite alternate }
+      .meteor { animation: shoot 13s linear infinite }
+    }
+    @keyframes glow { from {opacity:.38} to {opacity:1} }
+    @keyframes shimmer { from {transform:translateX(-5px);opacity:.5} to {transform:translateX(5px);opacity:1} }
+    @keyframes shoot {
+      0%,72% {transform:translate(0,0);opacity:0}
+      74% {opacity:1}
+      83%,100% {transform:translate(-211px,83px);opacity:0}
+    }
+  </style>
   <defs>
+    <linearGradient id="trail">
+      <stop stop-color="#fff3ca"/>
+      <stop offset="1" stop-color="#fff3ca" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="sky" x2=".18" y2="1">
       <stop stop-color="#091733"/>
       <stop offset=".54" stop-color="#244571"/>
@@ -25,14 +44,15 @@
     <circle cx="748" cy="135" r="230" fill="url(#glow)"/>
     <circle cx="748" cy="125" r="47" fill="#ffe4b3"/>
     <g fill="#fff4da">
-      <path stroke="#fff4da" stroke-width="2" stroke-linecap="round" d="M32 60h0m103-37h0m81 43h0m70-24h0m106 38h0m49-43h0m114 19h0m66-32h0m67 43h0m87-45h0m101 40h0m68-31h0M530 116h0m60-37h0m62 23h0m172-64h0m93 59h0M350 22h0M85 40h0"/>
-      <use href="#star" x="335" y="62"/><use href="#star" x="627" y="52"/><use href="#star" x="862" y="87"/>
+      <path class="stars" stroke="#fff4da" stroke-width="2" stroke-linecap="round" d="M32 60h0m103-37h0m81 43h0m70-24h0m106 38h0m49-43h0m114 19h0m66-32h0m67 43h0m87-45h0m101 40h0m68-31h0M530 116h0m60-37h0m62 23h0m172-64h0m93 59h0M350 22h0M85 40h0"/>
+      <use class="spark" href="#star" x="335" y="62"/><use class="spark" href="#star" x="627" y="52"/><use class="spark" href="#star" x="862" y="87"/>
     </g>
+    <path class="meteor" opacity="0" fill="url(#trail)" d="M706 12l82-31-81 34Z"/>
     <path d="M250 210 424 168 470 176 591 126 642 151 683 138 739 165 842 117 925 142 1000 114V230H250Z" fill="#926d8c"/>
     <path d="M0 159 107 180 146 171 272 200 401 176 462 190 554 154 629 181 683 173 741 192 866 135 902 146 1000 87V228H0Z" fill="#514e79"/>
     <path d="M0 190 100 185 352 222 493 183 602 204 644 194 703 210 793 186 825 188 941 134 1000 131V225H0Z" fill="#323f66"/>
     <path d="M0 215H1000V270H0Z" fill="url(#lake)"/>
-    <path stroke="#ffdaac" stroke-width="2" stroke-linecap="round" d="M711 217h70m-56 4h43m-58 4h40m8 0h28m-48 5h34m-63 6h49m-24 6h50m-59 8h24m9 0h7m-31 10h31"/>
+    <path class="water" stroke="#ffdaac" stroke-width="2" stroke-linecap="round" d="M711 217h70m-56 4h43m-58 4h40m8 0h28m-48 5h34m-63 6h49m-24 6h50m-59 8h24m9 0h7m-31 10h31"/>
     <g fill="#172c4d">
       <path d="M0 176 113 202 237 190 384 216 503 208 625 227H0ZM1000 133 948 163 880 184 844 210 771 220H1000Z"/>
       <use href="#fir" x="903" y="127"/><use href="#fir" x="920" y="137"/><use href="#fir" x="963" y="111"/>
