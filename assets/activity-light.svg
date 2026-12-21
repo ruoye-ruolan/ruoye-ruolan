@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="254" viewBox="0 0 400 254" font-family="DejaVu Sans,sans-serif" role="img">
-<title>GitHub activity</title>
+<title>Contribution calendar</title>
 <rect x=".5" y=".5" width="399" height="253" rx="15" fill="#f8faff" stroke="#d6dfed"/>
-<text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">GitHub activity</text>
-<text x="22" y="80" font-size="34" fill="#a74723" font-weight="700" text-anchor="start">2,698</text>
+<text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">Contribution calendar</text>
+<text x="22" y="80" font-size="34" fill="#a74723" font-weight="700" text-anchor="start">2,699</text>
 <text x="378" y="78" font-size="15" fill="#49617f" font-weight="400" text-anchor="end">123 active days</text>
 <text x="22" y="104" font-size="13" fill="#49617f" font-weight="400" text-anchor="start">Contributions over the past year</text>
 <rect x="22.0" y="127" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
@@ -369,7 +369,7 @@
 <rect x="363.7" y="155" width="5.4" height="5.6" rx="1" fill="#6988ce"/>
 <rect x="363.7" y="162" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="363.7" y="169" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
-<rect x="370.4" y="127" width="5.4" height="5.6" rx="1" fill="#6988ce"/>
+<rect x="370.4" y="127" width="5.4" height="5.6" rx="1" fill="#ae779e"/>
 <rect x="370.4" y="134" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <text x="22" y="207" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">0</text>
 <rect x="37" y="197" width="10" height="10" rx="2" fill="#d6dfed"/>
