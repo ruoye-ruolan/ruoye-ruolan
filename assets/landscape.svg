@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="title">
+  <title id="title">Hi, I'm ruoye-ruolan — CLI tools and LLM fine-tuning</title>
+  <style>
+    svg {
+      --zenith:#96cee5; --sky:#ffebce; --horizon:#ffae79;
+      --far:#db8c77; --middle:#a46c75; --near:#53627a;
+      --shore:#265165; --pine:#123649; --water:#ffcf8e; --depth:#428098;
+      --cloud:#fff9eb; --ripple:#fffae0; --ink:#152f4b; --accent:#8c3922;
+    }
+    .night {display:none}
+    @media (prefers-color-scheme:dark) {
+      svg {
+        --zenith:#070e28; --sky:#203569; --horizon:#bc83a0;
+        --far:#655883; --middle:#393e70; --near:#252e58;
+        --shore:#142247; --pine:#08132c; --water:#8e83bb; --depth:#19365d;
+        --cloud:#797da6; --ripple:#ffeada; --ink:#fff9ef; --accent:#ffcd9c;
+      }
+      .day {display:none}
+      .night {display:inline}
+    }
+    @media (max-width: 500px) {
+      .tagline {font-size:35px}
+      .hello {font-size:27px}
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .clouds { animation: drift 38s ease-in-out infinite alternate }
+      .wisps { animation: drift 27s ease-in-out -14s infinite alternate-reverse }
+      .glints { animation: shimmer 3.2s ease-in-out infinite alternate-reverse }
+      .stars { animation: glow 4s ease-in-out infinite alternate }
+      .spark { animation: glow 2.8s ease-in-out -2s infinite alternate }
+      .water { animation: shimmer 4.5s ease-in-out infinite alternate }
+      .meteor { animation: shoot 13s -7s linear infinite }
+    }
+    @keyframes drift { from {transform:translateX(-38px)} to {transform:translateX(44px)} }
+    @keyframes glow { from {opacity:.38} to {opacity:1} }
+    @keyframes shimmer { from {transform:translateX(-5px);opacity:.5} to {transform:translateX(5px);opacity:1} }
+    @keyframes shoot {
+      0%,72% {transform:translate(0,0);opacity:0}
+      74% {opacity:1}
+      83%,100% {transform:translate(-211px,83px);opacity:0}
+    }
+  </style>
+  <defs>
+    <linearGradient id="trail">
+      <stop stop-color="#fff3ca"/>
+      <stop offset="1" stop-color="#fff3ca" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2=".8">
+      <stop stop-color="var(--zenith)"/>
+      <stop offset=".59" stop-color="var(--sky)"/>
+      <stop offset="1" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <radialGradient id="sunlight">
+      <stop stop-color="#fffbc9"/>
+      <stop offset=".4" stop-color="#ffcc73" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#ffc589" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#8ac9ff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#718dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="var(--water)"/>
+      <stop offset="1" stop-color="var(--depth)"/>
+    </linearGradient>
+    <path id="cloud" d="M0 0Q17-4 46-4Q59-11 75-8Q98-28 126-10Q143-12 152-6Q196-5 220 0Z"/>
+    <clipPath id="frame"><rect width="1000" height="300" rx="18"/></clipPath>
+    <path id="fir" d="M0 0l-5 16 3-1-6 12 4-2-7 14 6-2-9 16h28L5 37l6 2-7-14 4 2-6-12 3 1Z"/>
+    <path id="star" d="M0-6 1-1 6 0 1 1 0 6-1 1-6 0-1-1Z"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="300" fill="url(#sky)"/>
+    <g class="day">
+      <circle cx="748" cy="166" r="254" fill="url(#sunlight)"/>
+      <circle cx="748" cy="166" r="55" fill="#fffbe1"/>
+      <path d="M584 98q8-2 13 4 4-8 13-9m-54 25q6-2 10 2 4-6 10-6m28-38q5-2 9 2 3-6 8-6" stroke="#554558" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="night" fill="#fff4da">
+      <circle cx="748" cy="91" r="176" fill="url(#moonlight)"/>
+      <path fill="#fff1cf" d="M764 49A43 43 0 1 0 788 111A38 38 0 0 1 764 49Z"/>
+      <path stroke="#d0e4ff" stroke-width="1.6" stroke-linecap="round" d="M14 108h0M58 18h0M147 39h0M228 18h0M292 82h0M476 73h0M498 22h0M566 114h0M654 44h0M681 98h0M814 89h0M893 24h0M975 79h0M928 120h0M845 64h0M516 146h0M601 93h0M719 28h0M388 51h0M454 14h0"/>
+      <path class="stars" stroke="#fff4da" stroke-width="2" stroke-linecap="round" d="M32 60h0m103-37h0m81 43h0m70-24h0m106 38h0m49-43h0m114 19h0m66-32h0m67 43h0m87-45h0m101 40h0m68-31h0M530 116h0m60-37h0m62 23h0m172-64h0m93 59h0M350 22h0M85 40h0"/>
+      <use class="spark" href="#star" x="335" y="62"/><use class="spark" href="#star" x="627" y="52"/><use class="spark" href="#star" x="862" y="87"/>
+      <path class="meteor" opacity="0" fill="url(#trail)" d="M706 12l82-31-81 34Z"/>
+    </g>
+    <g fill="var(--cloud)">
+      <g class="clouds" opacity=".47">
+        <use href="#cloud" transform="translate(790 128) scale(1.25 .92)"/>
+        <use href="#cloud" transform="translate(446 65) scale(.72 .56)"/>
+        <use href="#cloud" transform="translate(-80 46) scale(.6 .48)"/>
+      </g>
+      <g class="wisps" opacity=".33">
+        <use href="#cloud" transform="translate(490 151) scale(1.2 .7)"/>
+        <use href="#cloud" transform="translate(818 51) scale(.75 .35)"/>
+        <path d="M526 159q122-6 271 0Z M828 137q78-6 182 0Z"/>
+      </g>
+    </g>
+    <g transform="translate(0 30)">
+    <path d="M250 210 424 180 470 176 591 126 642 151 683 138 739 165 842 117 925 142 1000 114V230H250Z" fill="var(--far)"/>
+    <path d="M0 168 107 191 146 184 272 202 401 186 462 191 554 154 629 181 683 173 741 192 866 135 902 146 1000 87V228H0Z" fill="var(--middle)"/>
+    <path d="M0 190 100 185 352 222 493 183 602 204 644 194 703 210 793 186 825 188 941 134 1000 131V225H0Z" fill="var(--near)"/>
+    <path d="M0 215H1000V270H0Z" fill="url(#lake)"/>
+    <path class="water" stroke="var(--ripple)" stroke-width="2" stroke-linecap="round" d="M711 217h70m-56 4h43m-58 4h40m8 0h28m-48 5h34m-63 6h49m-24 6h50m-59 8h24m9 0h7m-31 10h31"/>
+    <path class="glints" stroke="var(--ripple)" stroke-linecap="round" opacity=".65" d="M650 222h52m95 3h27m-166 9h60m54 4h46m-239 4h70m36 4h34m-76 10h54m95-4h16m-117 12h36"/>
+    <g fill="var(--shore)">
+      <path d="M0 176 113 202 237 190 384 216 503 208 625 227H0ZM1000 133 948 163 880 184 844 210 771 220H1000Z"/>
+      <use href="#fir" x="903" y="127"/><use href="#fir" x="920" y="137"/><use href="#fir" x="963" y="111"/>
+    </g>
+    <g fill="var(--pine)">
+      <path d="M0 192 80 213 214 217 318 238 468 242 572 266 651 270H0ZM1000 182 932 217 904 220 872 236 813 248 778 270H1000Z"/>
+      <use href="#fir" transform="translate(978 66) scale(2.9)"/>
+      <use href="#fir" transform="translate(937 125) scale(2)"/>
+      <use href="#fir" transform="translate(895 169) scale(1.3)"/>
+      <use href="#fir" x="865" y="190"/>
+      <use href="#fir" transform="translate(24 134) scale(1.6)"/>
+      <use href="#fir" x="57" y="163"/><use href="#fir" x="142" y="171"/>
+    </g>
+    </g>
+    <g font-family="DejaVu Sans,sans-serif" fill="var(--ink)">
+      <text class="hello" x="77" y="73" fill="var(--accent)" font-size="21" font-weight="bold" letter-spacing="3">HI, I'M</text>
+      <text x="73" y="134" font-size="60" font-weight="bold" letter-spacing="-2">ruoye-ruolan</text>
+      <text class="tagline" x="77" y="179" font-size="28" font-weight="500">CLI tools · LLM fine-tuning</text>
+    </g>
+  </g>
+</svg>
