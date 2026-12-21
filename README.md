@@ -1,7 +1,5 @@
 <img src="./assets/landscape.svg" width="100%" alt="Hi, I'm ruoye-ruolan — CLI tools and LLM fine-tuning" />
 
-I build command-line tools for remote development and study how to fine-tune language models. My research interests include **graph neural networks** and **causal inference**.
-
 ## Selected projects
 
 <p align="center">
