@@ -103,27 +103,26 @@ def details(repo_id, user_id, env):
 def organization_repos(env):
     """List repos directly when GraphQL cannot enumerate organization memberships."""
     result = subprocess.run(
-        ['gh', 'api', '--paginate', '--slurp', 'user/repos?per_page=100&affiliation=organization_member'],
+        ['gh', 'api', '--paginate', '--jq',
+         '.[] | select(.fork == false and .owner.type == "Organization") | .node_id',
+         'user/repos?per_page=100&affiliation=organization_member'],
         env=env, capture_output=True)
     if result.returncode:
         raise RuntimeError('Organization repository listing failed.')
-    for page in json.loads(result.stdout):
-        for item in page:
-            if item['fork'] or item['owner']['type'] != 'Organization':
-                continue
-            data = fetch("""
-                query($repo: ID!) {
-                  node(id: $repo) {
-                    ... on Repository {
-                      id isPrivate owner { __typename }
-                      languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
-                        totalSize edges { size node { name } }
-                      }
-                    }
+    for node_id in result.stdout.decode().splitlines():
+        data = fetch("""
+            query($repo: ID!) {
+              node(id: $repo) {
+                ... on Repository {
+                  id isPrivate owner { __typename }
+                  languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
+                    totalSize edges { size node { name } }
                   }
                 }
-            """, env, repo=item['node_id'])
-            yield data['node']
+              }
+            }
+        """, env, repo=node_id)
+        yield data['node']
 
 
 def collect(personal, token=None, direct=False):
@@ -212,7 +211,7 @@ def render(calendar, sizes, counts, dark):
         items.append(rect(37 + i * 13, 197, 10, 10, color, 2))
     items.extend([label(108, 207, '20+ per day', 12, muted),
                   label(22, 234, f'{start} – {end}', 12, muted)])
-    save('activity', 'GitHub activity', items)
+    save('activity', 'Contribution calendar', items)
 
     if sizes is None:
         return
@@ -221,40 +220,41 @@ def render(calendar, sizes, counts, dark):
     rest = total - sum(size for _, size in rows)
     if rest:
         rows.append(('Other', rest))
-    items = []
+    items = [label(22, 63, 'Share of code by bytes', 13, muted)]
+    offset = 22
     for i, (name, size) in enumerate(rows):
-        y = 65 + i * 27
+        x, y = 22 + (i % 2) * 186, 127 + (i // 2) * 32
         pct = 100 * size / total
         display = f'{pct:.1f}%' if pct >= 0.05 else '<0.1%'
-        items.extend([label(22, y, name if len(name) <= 16 else name[:15] + '…'),
-                      rect(158, y - 9, 154, 8, border, 4),
-                      rect(158, y - 9, max(2, round(1.54 * pct, 2)), 8, colors[i], 4),
-                      label(378, y, display, 13, fg, 400, 'end')])
+        width = 356 * size / total
+        items.append(rect(round(offset, 2), 79, round(width, 2), 13, colors[i], 0))
+        offset += width
+        items.extend([rect(x, y - 9, 9, 9, colors[i], 4.5),
+                      label(x + 15, y, name if len(name) <= 12 else name[:11] + '…', 13),
+                      label(x + 170, y, display, 13, muted, 400, 'end')])
     today = datetime.now(timezone.utc).date()
-    items.append(label(22, 234, f'Personal + org · Bytes · No forks · {today}', 12, muted))
+    items.append(label(22, 234, f'Personal + org · Excludes forks · {today}', 12, muted))
     save('languages', 'Languages', items)
 
-    def metrics(name, title, rows, note):
-        items = []
-        for index, (caption, key) in enumerate(rows):
-            y = 65 + index * 26
-            items.append(label(22, y, caption, 14, muted))
-            items.append(label(378, y, f'{counts[key]:,}', 16, accent, 700, 'end'))
-        items.append(label(22, 234, note, 12, muted))
+    def metrics(name, title, key, scope, rows):
+        items = [label(22, 80, f'{counts[key]:,}', 34, accent, 700),
+                 label(378, 78, scope, 14, muted, 400, 'end'),
+                 label(22, 104, 'Default branch commits', 13, muted),
+                 rect(22, 120, 356, 1, border, 0)]
+        for index, (caption, field) in enumerate(rows):
+            x, y = 22 + index % 2 * 196, 151 + index // 2 * 38
+            items.append(label(x, y, caption, 13, muted))
+            items.append(label(x + 160, y, f'{counts[field]:,}', 16, fg, 700, 'end'))
+        items.append(label(22, 234, f'All time · Excludes forks · {today}', 12, muted))
         save(name, title, items)
 
-    metrics('contributions', 'My contributions', [
-        ('Default branch commits', 'mine_commits'),
-        ('Pull requests opened', 'mine_prs'),
-        ('Pull requests merged', 'merged'),
-        ('Issues opened', 'mine_issues'),
-        ('Reviews submitted', 'reviews'),
-    ], f'All time · Personal + org · {today}')
-    metrics('repositories', 'Repository totals', [
-        ('Repositories', 'repos'), ('Stars', 'stars'), ('Forks received', 'forks'),
-        ('Default branch commits', 'commits'), ('Pull requests', 'prs'), ('Issues', 'issues'),
-    ], f'All contributors · No forks included · {today}')
-
+    metrics('contributions', 'My contributions', 'mine_commits', 'Personal + org', [
+        ('PRs opened', 'mine_prs'), ('PRs merged', 'merged'),
+        ('Issues opened', 'mine_issues'), ('Reviews', 'reviews'),
+    ])
+    metrics('repositories', 'All contributors', 'commits', f"{counts['repos']} repositories", [
+        ('Pull requests', 'prs'), ('Issues', 'issues'), ('Stars', 'stars'), ('Forks received', 'forks'),
+    ])
 
 
 if __name__ == '__main__':
