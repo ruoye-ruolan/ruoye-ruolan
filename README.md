@@ -36,6 +36,11 @@ I build command-line tools for remote development and study how to fine-tune lan
 ## Languages & tools
 
 <p align="center">
+  <img src="./assets/agents.svg" width="380" alt="Coding agents: Codex, Claude Code and Antigravity." />
+  <img src="./assets/models.svg" width="380" alt="Model families: GPT and Claude." />
+</p>
+
+<p align="center">
   <img src="./assets/development.svg" width="380" alt="Languages: Python, Rust, Go, R, Perl, Bash. Data and ML: PyTorch, scikit-learn, Anaconda, Kaggle. Editors: VS Code, PyCharm, IntelliJ IDEA, WebStorm, Vim, Neovim." />
   <img src="./assets/platforms.svg" width="380" alt="Systems and cloud: Linux, Ubuntu, AWS, Google Cloud, Git, GitHub. Web and databases: Django, Vue, MySQL, SQLite. Workspace: LaTeX, Markdown, Notion, Gmail, Blender." />
 </p>
