@@ -73,7 +73,7 @@ def fetch(query, env, cursor=None, **variables):
         cmd.extend(['-f', 'cursor=' + cursor])
     result = subprocess.run(cmd, capture_output=True, env=env)
     if result.returncode or json.loads(result.stdout).get('errors'):
-        raise SystemExit('GitHub query failed. Check token expiry, Contents, Issues and Pull requests read access.')
+        raise RuntimeError('GitHub query failed. Check token expiry, Contents, Issues and Pull requests read access.')
     return json.loads(result.stdout)['data']
 
 
@@ -100,7 +100,33 @@ def details(repo_id, user_id, env):
         cursor = prs['pageInfo']['endCursor']
 
 
-def collect(personal, token=None):
+def organization_repos(env):
+    """List repos directly when GraphQL cannot enumerate organization memberships."""
+    result = subprocess.run(
+        ['gh', 'api', '--paginate', '--slurp', 'user/repos?per_page=100&affiliation=organization_member'],
+        env=env, capture_output=True)
+    if result.returncode:
+        raise RuntimeError('Organization repository listing failed.')
+    for page in json.loads(result.stdout):
+        for item in page:
+            if item['fork'] or item['owner']['type'] != 'Organization':
+                continue
+            data = fetch("""
+                query($repo: ID!) {
+                  node(id: $repo) {
+                    ... on Repository {
+                      id isPrivate owner { __typename }
+                      languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
+                        totalSize edges { size node { name } }
+                      }
+                    }
+                  }
+                }
+            """, env, repo=item['node_id'])
+            yield data['node']
+
+
+def collect(personal, token=None, direct=False):
     # Only count one owner type per pass, even if both tokens see the same repos.
     env = os.environ.copy()
     if token:
@@ -113,9 +139,10 @@ def collect(personal, token=None):
     while True:
         viewer = fetch(QUERY, env, cursor, personal=str(personal).lower())['viewer']
         if viewer['login'] != 'ruoye-ruolan':
-            raise SystemExit('Check the token account.')
+            raise RuntimeError('Check the token account.')
         repos = viewer['repositories']
-        for repo in repos['nodes']:
+        nodes = organization_repos(env) if direct else repos['nodes']
+        for repo in nodes:
             if repo['owner']['__typename'] != owner_type:
                 continue
             ids.add(repo['id'])
@@ -126,13 +153,15 @@ def collect(personal, token=None):
                 sizes[edge['node']['name']] += edge['size']
             # Any languages beyond the first 100 still count toward the total.
             sizes['Other'] += languages['totalSize'] - sum(e['size'] for e in languages['edges'])
-        if not repos['pageInfo']['hasNextPage']:
+        if direct or not repos['pageInfo']['hasNextPage']:
             break
         cursor = repos['pageInfo']['endCursor']
     if personal and not private_bytes:
         raise SystemExit('No private language data found. Check token repository selection.')
     if not personal and not private_bytes:
-        return None, None, []
+        if not direct:
+            return collect(False, token, direct=True)
+        raise RuntimeError('No private organization data. Check organization token approval and repository selection.')
     calendar = viewer['contributionsCollection']['contributionCalendar'] if personal else None
     return calendar, sizes, [(key, viewer["id"], env) for key in sorted(ids)]
 
@@ -232,17 +261,18 @@ if __name__ == '__main__':
     counts = Counter()
     calendar, sizes, personal_repos = collect(personal=True)
     token = os.environ.get('ORG_SUMMARY_TOKEN')
-    _, org, org_repos = collect(personal=False, token=token)
-    if org is None:
-        if token or not all(Path(f'assets/{name}-{t}.svg').exists() for t in ('dark', 'light')
-                            for name in ('languages', 'contributions', 'repositories')):
-            raise SystemExit('Check organization token approval and private repository access.')
-        print('::warning::No private organization data. Keeping the last combined cards.')
-        sizes = None
-    else:
+    try:
+        _, org, org_repos = collect(personal=False, token=token)
         sizes.update(org)
         for args in personal_repos + org_repos:
             counts.update(details(*args))
         print('Combined personal and organization statistics.')
+    except RuntimeError as error:
+        # Keep the last complete snapshots instead of publishing partial totals.
+        if not all(Path(f'assets/{name}-{t}.svg').exists() for t in ('dark', 'light')
+                   for name in ('languages', 'contributions', 'repositories')):
+            raise
+        print(f'::warning::{error} Retaining the last complete repository statistics.')
+        sizes = None
     for dark in (False, True):
         render(calendar, sizes, counts, dark)
