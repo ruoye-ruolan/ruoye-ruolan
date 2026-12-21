@@ -37,7 +37,7 @@ I build command-line tools for remote development and study how to fine-tune lan
 
 <p align="center">
   <img src="./assets/agents.svg" width="380" alt="Coding agents: Codex, Claude Code and Antigravity." />
-  <img src="./assets/models.svg" width="380" alt="Model families: GPT and Claude." />
+  <img src="./assets/models.svg" width="380" alt="Model families: GPT, Claude and Gemini." />
 </p>
 
 <p align="center">
