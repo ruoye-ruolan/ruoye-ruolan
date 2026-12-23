@@ -3,29 +3,29 @@
 <rect x=".5" y=".5" width="399" height="253" rx="15" fill="#f8faff" stroke="#d6dfed"/>
 <text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">Languages</text>
 <text x="22" y="63" font-size="13" fill="#49617f" font-weight="400" text-anchor="start">Share of code by bytes</text>
-<rect x="22" y="79" width="124.22" height="13" rx="0" fill="#ed946b"/>
+<rect x="22" y="79" width="123.89" height="13" rx="0" fill="#ed946b"/>
 <rect x="22" y="118" width="9" height="9" rx="4.5" fill="#ed946b"/>
 <text x="37" y="127" font-size="13" fill="#142849" font-weight="400" text-anchor="start">TypeScript</text>
-<text x="192" y="127" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">34.9%</text>
-<rect x="146.22" y="79" width="116.32" height="13" rx="0" fill="#6988ce"/>
+<text x="192" y="127" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">34.8%</text>
+<rect x="145.89" y="79" width="116.01" height="13" rx="0" fill="#6988ce"/>
 <rect x="208" y="118" width="9" height="9" rx="4.5" fill="#6988ce"/>
 <text x="223" y="127" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Go</text>
-<text x="378" y="127" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">32.7%</text>
-<rect x="262.54" y="79" width="60.44" height="13" rx="0" fill="#ae779e"/>
+<text x="378" y="127" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">32.6%</text>
+<rect x="261.9" y="79" width="60.28" height="13" rx="0" fill="#ae779e"/>
 <rect x="22" y="150" width="9" height="9" rx="4.5" fill="#ae779e"/>
 <text x="37" y="159" font-size="13" fill="#142849" font-weight="400" text-anchor="start">R</text>
-<text x="192" y="159" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">17.0%</text>
-<rect x="322.99" y="79" width="21.91" height="13" rx="0" fill="#47a49a"/>
+<text x="192" y="159" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">16.9%</text>
+<rect x="322.18" y="79" width="21.85" height="13" rx="0" fill="#47a49a"/>
 <rect x="208" y="150" width="9" height="9" rx="4.5" fill="#47a49a"/>
 <text x="223" y="159" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Python</text>
-<text x="378" y="159" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">6.2%</text>
-<rect x="344.89" y="79" width="11.29" height="13" rx="0" fill="#d3a147"/>
+<text x="378" y="159" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">6.1%</text>
+<rect x="344.03" y="79" width="11.38" height="13" rx="0" fill="#d3a147"/>
 <rect x="22" y="182" width="9" height="9" rx="4.5" fill="#d3a147"/>
 <text x="37" y="191" font-size="13" fill="#142849" font-weight="400" text-anchor="start">CSS</text>
 <text x="192" y="191" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">3.2%</text>
-<rect x="356.19" y="79" width="21.81" height="13" rx="0" fill="#8398bf"/>
+<rect x="355.41" y="79" width="22.59" height="13" rx="0" fill="#8398bf"/>
 <rect x="208" y="182" width="9" height="9" rx="4.5" fill="#8398bf"/>
 <text x="223" y="191" font-size="13" fill="#142849" font-weight="400" text-anchor="start">Other</text>
-<text x="378" y="191" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">6.1%</text>
-<text x="22" y="234" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">Personal + org · Excludes forks · 2026-12-22</text>
+<text x="378" y="191" font-size="13" fill="#49617f" font-weight="400" text-anchor="end">6.3%</text>
+<text x="22" y="234" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">Personal + org · Excludes forks · 2026-12-23</text>
 </svg>

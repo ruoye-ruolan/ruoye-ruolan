@@ -2,8 +2,8 @@
 <title>Contribution calendar</title>
 <rect x=".5" y=".5" width="399" height="253" rx="15" fill="#f8faff" stroke="#d6dfed"/>
 <text x="22" y="34" font-size="18" fill="#142849" font-weight="700" text-anchor="start">Contribution calendar</text>
-<text x="22" y="80" font-size="34" fill="#a74723" font-weight="700" text-anchor="start">2,733</text>
-<text x="378" y="78" font-size="15" fill="#49617f" font-weight="400" text-anchor="end">124 active days</text>
+<text x="22" y="80" font-size="34" fill="#a74723" font-weight="700" text-anchor="start">2,744</text>
+<text x="378" y="78" font-size="15" fill="#49617f" font-weight="400" text-anchor="end">125 active days</text>
 <text x="22" y="104" font-size="13" fill="#49617f" font-weight="400" text-anchor="start">Contributions over the past year</text>
 <rect x="22.0" y="127" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="22.0" y="134" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
@@ -370,8 +370,9 @@
 <rect x="363.7" y="162" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="363.7" y="169" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <rect x="370.4" y="127" width="5.4" height="5.6" rx="1" fill="#ed946b"/>
-<rect x="370.4" y="134" width="5.4" height="5.6" rx="1" fill="#6988ce"/>
-<rect x="370.4" y="141" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
+<rect x="370.4" y="134" width="5.4" height="5.6" rx="1" fill="#ae779e"/>
+<rect x="370.4" y="141" width="5.4" height="5.6" rx="1" fill="#8398bf"/>
+<rect x="370.4" y="148" width="5.4" height="5.6" rx="1" fill="#d6dfed"/>
 <text x="22" y="207" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">0</text>
 <rect x="37" y="197" width="10" height="10" rx="2" fill="#d6dfed"/>
 <rect x="50" y="197" width="10" height="10" rx="2" fill="#8398bf"/>
@@ -379,5 +380,5 @@
 <rect x="76" y="197" width="10" height="10" rx="2" fill="#ae779e"/>
 <rect x="89" y="197" width="10" height="10" rx="2" fill="#ed946b"/>
 <text x="108" y="207" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">20+ per day</text>
-<text x="22" y="234" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">2025-12-21 – 2026-12-22</text>
+<text x="22" y="234" font-size="12" fill="#49617f" font-weight="400" text-anchor="start">2025-12-21 – 2026-12-23</text>
 </svg>
