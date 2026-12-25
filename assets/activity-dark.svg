@@ -374,6 +374,7 @@
 <rect x="370.4" y="141" width="5.4" height="5.6" rx="1" fill="#8398bf"/>
 <rect x="370.4" y="148" width="5.4" height="5.6" rx="1" fill="#30415e"/>
 <rect x="370.4" y="155" width="5.4" height="5.6" rx="1" fill="#30415e"/>
+<rect x="370.4" y="162" width="5.4" height="5.6" rx="1" fill="#30415e"/>
 <text x="22" y="207" font-size="12" fill="#b2c4df" font-weight="400" text-anchor="start">0</text>
 <rect x="37" y="197" width="10" height="10" rx="2" fill="#30415e"/>
 <rect x="50" y="197" width="10" height="10" rx="2" fill="#8398bf"/>
@@ -381,5 +382,5 @@
 <rect x="76" y="197" width="10" height="10" rx="2" fill="#ae779e"/>
 <rect x="89" y="197" width="10" height="10" rx="2" fill="#ed946b"/>
 <text x="108" y="207" font-size="12" fill="#b2c4df" font-weight="400" text-anchor="start">20+ per day</text>
-<text x="22" y="234" font-size="12" fill="#b2c4df" font-weight="400" text-anchor="start">2025-12-21 – 2026-12-24</text>
+<text x="22" y="234" font-size="12" fill="#b2c4df" font-weight="400" text-anchor="start">2025-12-21 – 2026-12-25</text>
 </svg>
